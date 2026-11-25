@@ -2,10 +2,7 @@
   "mcpServers": {
     "mirr": {
       "type": "http",
-      "url": "https://app.smova.se/mcp",
-      "headers": {
-        "Authorization": "Bearer ${MIRR_TOKEN}"
-      }
+      "url": "https://app.smova.se/mcp"
     }
   }
 }

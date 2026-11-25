@@ -10,62 +10,45 @@ Plugin łączy [Claude Code](https://claude.com/claude-code) z **[Mirr](https://
 
 ## Wymagania
 
-- Konto w [Mirr](https://app.mirr.pl) — konektor jest częścią wdrożenia Budowalki.
-- Klucz API do konektora — otrzymasz go podczas wdrożenia (kontakt: hej@budowalka.pl).
-- Zainstalowany [Claude Code](https://claude.com/claude-code).
+- Konto w [Mirr](https://app.mirr.pl). Konektor jest częścią wdrożenia Budowalki.
+- Aplikacja Claude na komputerze albo [Claude Code](https://claude.com/claude-code) w terminalu.
+
+Klucz API nie jest potrzebny. Logujesz się mailem i hasłem do Mirr.
 
 ## Instalacja
 
-### W aplikacji Claude na komputerze (najprościej — bez klucza)
+### W aplikacji Claude na komputerze
 
 1. W ustawieniach Claude wejdź w **Plugins** i kliknij **Add** → **Add marketplace**.
 2. Wybierz **Add from a repository** i wpisz: `Budowalka/mirr-plugins`
 3. Dodaj plugin **Mirr** plusem.
-4. Claude poprosi o zalogowanie — podaj swój mail i hasło do Mirr i kliknij **Zezwól**. Gotowe.
+4. Otwórz nową rozmowę w zakładce **Code** i wpisz `/mcp`.
+5. Na liście znajdź `mirr` z dopiskiem „Provided by the mirr plugin” i kliknij **Connect**.
+6. W oknie przeglądarki podaj swój mail i hasło do Mirr i kliknij **Zezwól**.
 
-Połączenie widzisz (i możesz unieważnić) w Mirr na stronie [Agenci](https://app.mirr.pl/agents).
+Sprawdź połączenie: napisz w rozmowie „pokaż moje projekty w Mirr”. Jeśli Claude pokaże Twoje projekty, wszystko działa.
 
-### W Claude Code (terminal): niech Claude zrobi to za Ciebie
+Połączenie widzisz i możesz unieważnić w Mirr na stronie [Agenci](https://app.mirr.pl/agents).
 
-Masz już zainstalowany Claude Code? Przygotuj swój klucz API, otwórz Claude Code i wklej mu tę wiadomość:
-
-> Zainstaluj konektor Mirr. Wykonaj po kolei: (1) `claude plugin marketplace add Budowalka/mirr-plugins`, (2) `claude plugin install mirr@mirr-plugins`, (3) zapytaj mnie o klucz API i dopisz do mojego pliku `~/.zshrc` linijkę `export MIRR_TOKEN="<mój-klucz>"`, (4) na końcu poproś, żebym zamknął i uruchomił Claude Code ponownie.
-
-Claude wykona wszystkie kroki sam i poprosi Cię tylko o wklejenie klucza. Po ponownym uruchomieniu sprawdź połączenie: napisz w czacie „pokaż moje projekty w Mirr".
-
-### Ręcznie, krok po kroku
+### W Claude Code w terminalu
 
 Każdy krok to jedna komenda: wklej ją do terminala i naciśnij Enter.
 
-1. Otwórz aplikację **Terminal**.
-
-2. Dodaj katalog pluginów Budowalki:
+1. Dodaj katalog pluginów Budowalki:
 
    ```bash
    claude plugin marketplace add Budowalka/mirr-plugins
    ```
 
-3. Zainstaluj plugin Mirr:
+2. Zainstaluj plugin Mirr:
 
    ```bash
    claude plugin install mirr@mirr-plugins
    ```
 
-4. Zapisz swój klucz API — **podmień `tutaj-twój-klucz` na klucz otrzymany od Budowalki** (cudzysłowy zostaw):
+3. Uruchom Claude Code, wpisz `/mcp`, wybierz `mirr` i zaloguj się mailem i hasłem do Mirr.
 
-   ```bash
-   echo 'export MIRR_TOKEN="tutaj-twój-klucz"' >> ~/.zshrc
-   ```
-
-5. Przeładuj ustawienia terminala, żeby klucz zaczął działać:
-
-   ```bash
-   source ~/.zshrc
-   ```
-
-6. Zamknij Claude Code i uruchom go ponownie — plugin ładuje się przy starcie.
-
-7. Sprawdź połączenie — napisz w czacie: „pokaż moje projekty w Mirr". Jeśli Claude pokaże Twoje projekty, wszystko działa.
+4. Sprawdź połączenie: napisz „pokaż moje projekty w Mirr”.
 
 ## Aktualizacja
 
@@ -73,15 +56,23 @@ Każdy krok to jedna komenda: wklej ją do terminala i naciśnij Enter.
 claude plugin marketplace update mirr-plugins
 ```
 
-## Bezpieczeństwo klucza
+Od wersji 1.2.0 plugin nie używa klucza API. Jeśli masz starszą wersję z kluczem, po aktualizacji zaloguj się przez `/mcp` tak jak przy instalacji.
 
-Klucz API daje dostęp do danych Twojej firmy w Mirr. Traktuj go jak hasło:
+## Klucz API zamiast logowania
+
+Klucze API nadal działają. Przydają się tam, gdzie nie ma jak zalogować się w przeglądarce, na przykład w automatyzacji. Serwer dodajesz wtedy sam, z kluczem w zmiennej `MIRR_TOKEN`:
+
+```bash
+claude mcp add --transport http mirr https://app.smova.se/mcp --header 'Authorization: Bearer ${MIRR_TOKEN}'
+```
+
+Klucz daje dostęp do danych Twojej firmy w Mirr, więc traktuj go jak hasło:
 
 - nie wklejaj go do plików projektów, repozytoriów ani wiadomości,
 - trzymaj go wyłącznie w zmiennej środowiskowej `MIRR_TOKEN` na swoim komputerze,
-- podejrzewasz wyciek albo zgubiłeś komputer? Napisz na hej@budowalka.pl — unieważnimy klucz od ręki i wydamy nowy. Stary przestaje działać natychmiast.
+- gdy podejrzewasz wyciek albo zgubisz komputer, napisz na hej@budowalka.pl. Unieważnimy klucz od ręki i wydamy nowy, a stary przestanie działać natychmiast.
 
-Samo repozytorium nie zawiera żadnych danych ani sekretów — bez klucza plugin niczego nie odczyta.
+Repozytorium nie zawiera żadnych danych ani sekretów. Bez zalogowania plugin niczego nie odczyta.
 
 ## Dla kogo
 

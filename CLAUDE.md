@@ -14,7 +14,7 @@ Serwer MCP (`mirr`) i jego narzędzia (`upsert_estimate`, `enter_estimate_mode`,
 .claude-plugin/marketplace.json   # rejestr marketplace → wskazuje na plugins/*
 plugins/mirr/
   .claude-plugin/plugin.json      # manifest pluginu (name, version, author)
-  .mcp.json                       # konektor MCP http → app.smova.se/mcp, Bearer ${MIRR_TOKEN}
+  .mcp.json                       # konektor MCP http → app.smova.se/mcp, bez nagłówków (logowanie OAuth kontem Mirr)
   skills/<nazwa>/SKILL.md         # skille z frontmatterem name + description
 ```
 
@@ -33,14 +33,14 @@ Końcowy user skilla to **właściciel firmy budowlanej, nie programista**. W tr
 
 ## 🔒 Sekrety i bezpieczeństwo (czytaj zanim cokolwiek commitujesz)
 
-- **Repo jest PUBLICZNE. NIGDY nie commituj tokenów ani sekretów.** `.mcp.json` używa `${MIRR_TOKEN}` — token żyje w **środowisku klienta**, nie w repo. Token = klucz API per firma generowany w Mirr; każdy klient ma własny.
-- **Pliki pluginu nie dają dostępu do żadnych danych** — bramką jest wyłącznie token. Kill-switch żyje po stronie Mirr: dezaktywacja klucza API odcina dostęp **natychmiast**, niezależnie od tego, jaką wersję pluginu klient ma zainstalowaną.
+- **Repo jest PUBLICZNE. NIGDY nie commituj tokenów ani sekretów.** `.mcp.json` nie ma nagłówka `Authorization`: klient loguje się kontem Mirr (OAuth). Nie dodawaj tam nagłówka z kluczem: przy ustawionym `headers.Authorization` Claude Code nie przechodzi na logowanie OAuth, a aplikacja desktop nie ma zmiennych z terminala, więc serwer pluginu dostaje 401 i nie łączy się wcale (sprawdzone 25.11.2026 na Claude Code 2.1.331). Kto pracuje na kluczu API, dodaje serwer ręcznie (README).
+- **Pliki pluginu nie dają dostępu do żadnych danych** — bramką jest wyłącznie logowanie (albo klucz API przy serwerze dodanym ręcznie). Kill-switch żyje po stronie Mirr: unieważnienie połączenia na stronie Agenci albo dezaktywacja klucza API odcina dostęp **natychmiast**, niezależnie od tego, jaką wersję pluginu klient ma zainstalowaną.
 
 ## Dev-loop (jak pracować nad pluginem)
 
 1. Edytuj skille / `.mcp.json` w tym repo.
 2. **Walidacja:** `claude plugin validate ./plugins/mirr`.
-3. **Test lokalny (zmiany widać OD RAZU, bez push):** `MIRR_TOKEN=… claude --plugin-dir <repo>/plugins/mirr`.
+3. **Test lokalny (zmiany widać OD RAZU, bez push):** `claude --plugin-dir <repo>/plugins/mirr`, potem `/mcp` i logowanie kontem Mirr.
    - ⚠ na czas dev `claude plugin disable mirr@mirr-plugins`, żeby zainstalowana z marketplace wersja nie dublowała konektora z `--plugin-dir`.
 4. **Wdrożenie:** commit + push → u klienta `claude plugin marketplace update mirr-plugins`. **Bump `version` w `plugin.json`** przy każdej zmianie — bez bumpa klient utknie na cache.
 
