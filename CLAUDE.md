@@ -18,6 +18,8 @@ plugins/mirr/
   skills/<nazwa>/SKILL.md         # skille z frontmatterem name + description
 ```
 
+**Umiejętności konektora** (`praca-z-mirr`, a po kolei `poczta`, `zrob-widok`, `przepytaj-mnie`, `wlasna-umiejetnosc`) mają źródło w repo aplikacji Mirr, w `skills/konektor/<nazwa>/`. Tutaj leży ich kopia bajt w bajt: zmieniaj plik w repo Mirr, potem skopiuj go tutaj i podnieś wersję pluginu. Nie poprawiaj tych plików w tym repo.
+
 Dodanie nowego skilla: utwórz `plugins/mirr/skills/<nazwa>/SKILL.md` z frontmatterem `name` + `description` (trigger). Nie ma osobnego rejestru skilli — są wykrywane z katalogu. Bumpuj `version` w `plugin.json` przy zmianach kontraktu.
 
 ## Klucze architektoniczne (czytaj przed zmianą skilli)
