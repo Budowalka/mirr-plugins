@@ -1,6 +1,6 @@
 ---
 name: wycena
-description: Użyj gdy user chce zrobić wycenę / ofertę / kosztorys dla klienta w Mirr — liczenie pozycji, kotwiczenie cen w cenniku firmy i zapis przez konektor mirr. Workflow- tryb wyceny → cennik → pozycje → zapis → potwierdzenie.
+description: Użyj gdy user chce zrobić wycenę / ofertę / kosztorys dla klienta w Mirr, a firma nie ma modelu wyceny — liczenie pozycji, kotwiczenie cen w cenniku firmy i zapis przez konektor mirr. Workflow- tryb wyceny → cennik → pozycje → zapis → potwierdzenie. Gdy firma ma model wyceny (pole estimating_models w get_company_info nie jest puste), użyj wycen-zlecenie.
 ---
 
 # Wycena dla klienta (Mirr)
