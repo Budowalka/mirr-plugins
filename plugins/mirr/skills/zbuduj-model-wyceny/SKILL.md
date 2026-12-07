@@ -15,9 +15,10 @@ Ceny zostają w katalogu MIRR i biorą się z faktur. Do modelu ich nie wpisujes
 
 ## Zanim zaczniesz
 
-1. Sprawdź, co już jest: `list_estimating_models`, a dla istniejącego modelu `get_estimating_model`. Rozwijasz istniejący model, nie zakładasz drugiego na to samo.
-2. Ustal z właścicielem jeden rodzaj zleceń na jeden model (np. dom szkieletowy, wykończenia, dachy). Firma może mieć kilka modeli.
-3. Poproś o dwie albo trzy prawdziwe realizacje tego rodzaju: wyceny, kalkulacje albo budowy z fakturami w MIRR. Model budujesz na nich, a nie z ogólnej wiedzy.
+1. Sprawdź katalog: `get_company_info` (pole `overhead_hourly`), `list_products` i `list_resources` z `limit: 500`. Gdy nie ma produktu robocizny w godzinach z ceną (zasób typu robocizna w h, godz, godz. albo rbh, w produkcie, z ceną) albo w katalogu brakuje materiałów do pierwszej pracy, powiedz to właścicielowi i zaproponuj, żebyście najpierw uporządkowali katalog według umiejętności `wzbogac-katalog`. Gdy MIRR nie zna kosztów firmy na godzinę, też to powiedz: bez nich ekran ceny liczy procentem.
+2. Sprawdź, co już jest: `list_estimating_models`, a dla istniejącego modelu `get_estimating_model`. Rozwijasz istniejący model, nie zakładasz drugiego na to samo.
+3. Ustal z właścicielem jeden rodzaj zleceń na jeden model (np. dom szkieletowy, wykończenia, dachy). Firma może mieć kilka modeli.
+4. Poproś o dwie albo trzy prawdziwe realizacje tego rodzaju: wyceny, kalkulacje albo budowy z fakturami w MIRR. Model budujesz na nich, a nie z ogólnej wiedzy.
 
 ## Kolejność
 
@@ -33,7 +34,7 @@ Ceny zostają w katalogu MIRR i biorą się z faktur. Do modelu ich nie wpisujes
 5. **Pozycje z kwotą albo stawką.** Podwykonawcy, koszty stałe budowy i inne pozycje, które nie mają składu, opisz w treści modelu jako tabelę: kategoria, nazwa, z czego liczy się ilość, cena albo „kwota z oferty”, wartość domyślna, gdy firma ją ma.
 6. **Treść modelu.** Zapisz ją w `upsert_estimating_model`: jak firma mierzy, tabela wymiarów, wybory, od których zależy komponent, pozycje z kwotą albo stawką, kolejność pytań do klienta, uwagi do norm. Krótko i konkretnie: to czyta agent przy każdej wycenie.
 7. **Komponenty.** Zapisz je przez `upsert_model_component`. Id komponentu zacznij od skrótu modelu i numeru kategorii (np. `DOM-07-POKRYCIE-DACHOWKA`), żeby spis układał się w kolejności robót. Komponent wspólny dla kilku modeli (rusztowanie, wywóz odpadów) oznacz jako wspólny dla firmy.
-8. **Opisy produktów.** Dla produktów użytych w modelu zapisz krótki opis przez `set_product_description`. Parametry tylko z pewnej karty zasobu albo od właściciela.
+8. **Opisy produktów.** Produktom użytym w modelu, które nie mają opisu, zapisz krótki opis przez `set_product_description`, tak jak w umiejętności `wzbogac-katalog`. Parametry tylko z pewnej karty zasobu albo od właściciela.
 9. **Sprawdzian.** Złóż z modelu wycenę jednej z realizacji, na których go budowałeś, i porównaj z jej kosztem w MIRR (`get_project_pnl`) albo z kalkulacją właściciela. Każdą różnicę ponad 10% omów z właścicielem: błąd normy, brak pracy w modelu albo wyjątek tej budowy.
 
 ## Zasady

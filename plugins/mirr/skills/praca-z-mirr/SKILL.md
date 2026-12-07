@@ -13,6 +13,8 @@ Wywołaj `get_company_info`. Dostaniesz nazwę firmy, walutę, kolumny tablicy i
 
 Pole `estimating_models` to modele wyceny firmy: jak ta firma wycenia dany rodzaj zleceń i z jakich komponentów. Gdy nie jest puste, każdą wycenę kosztową zlecenia, które pasuje do któregoś modelu, rób według umiejętności `wycen-zlecenie`, zaczynając od `get_estimating_model`. Nie składaj wtedy wyceny z pojedynczych pozycji cennika.
 
+Gdy właściciel chce uporządkować katalog produktów albo zasoby z faktur czekające na przypisanie, albo gdy budowa modelu wyceny stoi na braku robocizny w godzinach, pracuj według umiejętności `wzbogac-katalog`.
+
 ## Wynik pracy zapisuj w MIRR
 
 Wycena, oferta, faktura, płatność, godziny pracy i notatka o kliencie mają trafić do MIRR, a nie zostać w rozmowie. Z MIRR biorą się potem tablica, przepływ pieniędzy, wynik budowy i PDF oferty.
