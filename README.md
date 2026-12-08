@@ -9,6 +9,7 @@ Plugin łączy [Claude Code](https://claude.com/claude-code) z **[Mirr](https://
 - **Skill `wycen-zlecenie`** — gdy firma ma w Mirr model wyceny: z opisu zlecenia i wymiarów dobiera pozycje cennika, zapisuje wycenę kosztów i podaje link. Inny materiał w jednej wycenie zmienia bez ruszania cennika.
 - **Skill `zbuduj-model-wyceny`** — buduje z Tobą model wyceny firmy: opowiadasz, jak mierzysz i liczysz dany rodzaj zleceń, a Claude zapisuje to w Mirr. Działa przy robocie liczonej godzinami ekipy i przy stawkach za metr, punkt i komplet.
 - **Skill `wzbogac-katalog`** — porządkuje z Tobą katalog przed budową modelu wyceny: robocizna (godzina własnej ekipy albo stawki za metr, punkt i komplet), koszty firmy, pozycje z faktur czekające na przypisanie (partiami, po Twojej zgodzie), przeliczniki opakowań, zasoby domyślne i opisy produktów.
+- **Skill `policz-koszty-firmy`** — liczy z Tobą koszty stałe firmy i ustawia je w Mirr: plan kosztów na miesiąc, godziny ekipy albo średnia sprzedaż, na które się je rozkłada, Twoja pensja, zapas i zysk. Ekran ceny dolicza je potem do każdej wyceny, także w firmie, która nie ma jeszcze faktur w Mirr. Zapisuje dopiero to, co potwierdzisz.
 - **Skill `praca-z-mirr`** — pilnuje, żeby efekty pracy (oferty, faktury, wpisy czasu) trafiały do Mirr, a nie ginęły w czacie.
 
 ## Wymagania

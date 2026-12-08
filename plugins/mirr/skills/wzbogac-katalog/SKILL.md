@@ -49,15 +49,14 @@ Po zgodzie załóż zasób przez `upsert_resource` z `create_if_missing: true`, 
 
 ## 3. Koszty firmy
 
-Koszty firmy wpisuje właściciel, bo pochodzą z jego księgowości. Ty ich nie wpisujesz i nie podsuwasz. Pola są w Ustawieniach, w zakładce Oferty. Gdy powie, że wpisał, odczytaj `get_company_info` i potwierdź liczbę, którą widzi MIRR.
+Gdy MIRR nie zna kosztów firmy (źródło `missing`), nie ma pensji właściciela albo brakuje podstawy do pensji (średnich godzin przy godzinach, średniej sprzedaży przy stawkach), powiedz to i zaproponuj, żebyście policzyli koszty firmy według umiejętności `policz-koszty-firmy`. Tam właściciel podaje koszty stałe, a MIRR liczy z nich koszty firmy na godzinę albo w procentach.
 
-- **Przy godzinach** ekran ceny dolicza koszty firmy do godzin pracy w wycenie. Pole: „Koszty firmy na godzinę ustawione przy wdrożeniu, zł/h” z polem „Skąd ta liczba”. Do pensji potrzebne jest też pole „Godziny firmy w miesiącu ustawione przy wdrożeniu”, gdy MIRR nie ma ich z ewidencji.
-- **Przy stawkach** ekran ceny liczy koszty firmy procentem ceny. Pole: „Koszty firmy ustawione przy wdrożeniu, % obrotu” z polem „Skąd ta liczba”. Do pensji potrzebne jest też pole „Średnia sprzedaż ustawiona przy wdrożeniu, zł na miesiąc”, gdy MIRR nie ma jej z faktur.
-- **Pensja:** pole „Twoja pensja, zł na miesiąc”.
-
-Gdy źródło to `computed`, powiedz, ile wychodzi, i zapytaj, czy ta liczba zgadza się z tym, co właściciel wie o firmie. Procent z faktur jest fałszywy, gdy część sprzedaży albo kosztów nie przechodzi przez MIRR albo gdy materiał trafił do kategorii kosztów firmy. Właściciel może go zastąpić własnym w tym samym polu.
+Gdy źródło to `computed` albo `planned`, powiedz, ile wychodzi i skąd (z faktur albo z planu kosztów), i zapytaj, czy ta liczba zgadza się z tym, co właściciel wie o firmie. Procent z faktur jest fałszywy, gdy część sprzedaży albo kosztów nie przechodzi przez MIRR albo gdy materiał trafił do kategorii kosztów firmy.
 
 ## 4. Kolejka partiami
+
+**Firma bez faktur.** Gdy kolejka jest pusta, a katalog nie ma materiałów, nie czekaj na faktury. Zapytaj o cennik hurtowni albo starą wycenę i załóż z właścicielem pierwsze 15–30 produktów, których używa najczęściej, partiami po zgodzie: zasób z ceną ręczną (`upsert_resource` z `create_if_missing: true`, nazwą w `name` i w `search`, jednostką i ceną w `unit_cost`), potem produkt z niego (`create_product_from_resource`). Powiedz, co będzie dalej: zakup z faktury pojawi się w kolejce jako osobny zasób, wtedy przypisuje się go do tego samego produktu i ustawia jako domyślny. Cena ręczna nie zmienia się sama.
+
 
 `list_pending_resources` z `detail: true` oddaje zasoby od najczęściej kupowanych, z dostawcą, powodem oczekiwania, propozycją produktu i kartą z internetu. Bierz po 15–20. To, co nie jest materiałem do żadnej wyceny (usługi, leasing, programy, paliwo, narzędzia, kaucje, biuro), proponuj wykluczyć niezależnie od rodzaju zleceń, także z początku kolejki. Materiały do innych rodzajów zleceń zostaw w kolejce i czytaj dalsze strony (`offset`).
 
