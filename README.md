@@ -21,18 +21,17 @@ Klucz API nie jest potrzebny. Logujesz się mailem i hasłem do Mirr.
 
 ## Instalacja
 
-### W aplikacji Claude na komputerze
+### W Claude (aplikacja na komputerze albo claude.ai)
 
-1. W ustawieniach Claude wejdź w **Plugins** i kliknij **Add** → **Add marketplace**.
-2. Wybierz **Add from a repository** i wpisz: `Budowalka/mirr-plugins`
+1. Wejdź w **Plugins** i kliknij **Add** → **Add marketplace** → **Add from a repository**.
+2. Wpisz `Budowalka/mirr-plugins`, wybierz repozytorium z listy i kliknij **Sync**. Zostaw włączone **Sync automatically**, wtedy nowe wersje pluginu przyjdą same.
 3. Dodaj plugin **Mirr** plusem.
-4. Otwórz nową rozmowę w zakładce **Code** i wpisz `/mcp`.
-5. Na liście znajdź `mirr` z dopiskiem „Provided by the mirr plugin” i kliknij **Connect**.
-6. W oknie przeglądarki podaj swój mail i hasło do Mirr i kliknij **Zezwól**.
+4. W pluginie Mirr przy konektorze `mirr` kliknij **Connect**.
+5. Na stronie logowania Mirr podaj swój mail i hasło i kliknij **Zezwól**.
 
 Sprawdź połączenie: napisz w rozmowie „pokaż moje projekty w Mirr”. Jeśli Claude pokaże Twoje projekty, wszystko działa.
 
-Połączenie widzisz i możesz unieważnić w Mirr na stronie [Agenci](https://app.mirr.pl/agents).
+Połączenie widzisz i możesz unieważnić w Mirr w [Ustawieniach → Połączenia](https://app.mirr.pl/ustawienia/polaczenia#konektor).
 
 ### W Claude Code w terminalu
 
@@ -55,6 +54,10 @@ Każdy krok to jedna komenda: wklej ją do terminala i naciśnij Enter.
 4. Sprawdź połączenie: napisz „pokaż moje projekty w Mirr”.
 
 ## Aktualizacja
+
+W Claude: **Plugins** → **Add** → **Manage marketplaces**, przy `mirr-plugins` menu **…** → **Check for updates**. Przełącznik **Sync automatically** w tym samym menu pobiera nowe wersje sam.
+
+W Claude Code w terminalu:
 
 ```bash
 claude plugin marketplace update mirr-plugins
