@@ -11,6 +11,10 @@ Plugin łączy [Claude Code](https://claude.com/claude-code) z **[Mirr](https://
 - **Skill `wzbogac-katalog`** — porządkuje z Tobą katalog przed budową modelu wyceny: robocizna (godzina własnej ekipy albo stawki za metr, punkt i komplet), koszty firmy, pozycje z faktur czekające na przypisanie (partiami, po Twojej zgodzie), przeliczniki opakowań, zasoby domyślne i opisy produktów.
 - **Skill `policz-koszty-firmy`** — liczy z Tobą koszty stałe firmy i ustawia je w Mirr: plan kosztów na miesiąc, godziny ekipy albo średnia sprzedaż, na które się je rozkłada, Twoja pensja, zapas i zysk. Ekran ceny dolicza je potem do każdej wyceny, także w firmie, która nie ma jeszcze faktur w Mirr. Zapisuje dopiero to, co potwierdzisz.
 - **Skill `praca-z-mirr`** — pilnuje, żeby efekty pracy (oferty, faktury, wpisy czasu) trafiały do Mirr, a nie ginęły w czacie.
+- **Skill `poczta`** — rozdziela Twoją pocztę: faktury i zapytania przekazuje na adres Mirr Twojej firmy (za Twoją zgodą), maile od klientów dopisuje do ich kart w Mirr i przygotowuje szkic odpowiedzi. Niczego nie wysyła do klienta sam.
+- **Skill `przepytaj-mnie`** — przepytuje Cię z planu albo decyzji rundami pytań, z gotową propozycją przy każdym. Fakty (koszty, godziny, wyniki budów) sprawdza w Mirr sam, ustalenia o kliencie zapisuje w jego karcie, a pytania, na które odpowiedź zna tylko klient, zbiera w jedną wiadomość do niego.
+- **Skill `zrob-widok`** — buduje Ci własny widok z danych Mirr (tablica budów, przegląd finansów na piątek), który sam pobiera aktualne dane i niczego w Mirr nie zmienia.
+- **Skill `wlasna-umiejetnosc`** — zamienia Twoją powtarzalną pracę (odpowiedzi klientom po ofercie, przegląd tygodnia, rozliczenie budowy) w Twoją własną umiejętność w folderze firmy. Krótkie reguły zapisuje w Mirr jako zasady firmy, a sposób wyceny przekazuje do modelu wyceny.
 
 ## Wymagania
 

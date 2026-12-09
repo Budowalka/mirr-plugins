@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Sprawdza, czy umiejętności konektora w pluginie są kopią bajt w bajt plików z repo Mirr.
+#
+#   bin/sprawdz-kopie [ścieżka do repo Mirr]    # domyślnie ~/dev/smova-3
+#   bin/sprawdz-kopie --kopiuj [ścieżka]        # kopiuje źródło do pluginu, potem sprawdza
+#
+# Kod wyjścia 1, gdy którejś umiejętności brakuje albo kopia różni się od źródła.
+set -euo pipefail
+
+kopiuj=0
+if [ "${1:-}" = "--kopiuj" ]; then kopiuj=1; shift; fi
+mirr="${1:-$HOME/dev/smova-3}"
+zrodlo="$mirr/skills/konektor"
+cel="$(cd "$(dirname "$0")/.." && pwd)/plugins/mirr/skills"
+
+[ -d "$zrodlo" ] || { echo "Brak katalogu $zrodlo" >&2; exit 1; }
+
+bledy=0
+for katalog in "$zrodlo"/*/; do
+  nazwa=$(basename "$katalog")
+  if [ "$kopiuj" = 1 ]; then
+    rm -rf "${cel:?}/$nazwa"
+    cp -R "$zrodlo/$nazwa" "$cel/$nazwa"
+  fi
+  if [ ! -d "$cel/$nazwa" ]; then
+    echo "❌ $nazwa: brak w pluginie"
+    bledy=1
+  elif diff -r -q "$zrodlo/$nazwa" "$cel/$nazwa" > /dev/null; then
+    echo "✅ $nazwa"
+  else
+    echo "❌ $nazwa: kopia różni się od źródła"
+    diff -r -q "$zrodlo/$nazwa" "$cel/$nazwa" || true
+    bledy=1
+  fi
+done
+exit "$bledy"
